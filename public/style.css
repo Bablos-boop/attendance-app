@@ -1,0 +1,282 @@
+/* Globala färgvariabler och nollställning */
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --success: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* App-containern som håller ihop allt */
+.app-container {
+    width: 100%;
+    max-width: 550px;
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+}
+
+/* Rubriker */
+h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* Global "Tillbaka"-länk */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.back-link::before {
+    content: "←";
+    margin-right: 6px;
+}
+
+/* --- MENYN PÅ STARTSIDAN (Här löser vi klickbarheten!) --- */
+.navigation-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Vi gör om <a> till ett block som fyller ut hela utrymmet */
+.navigation-menu a {
+    display: block; 
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+/* Snygg effekt när man håller musen över rutorna */
+.navigation-menu a:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: #f5f3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+}
+
+/* Elevlistan */
+.student-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.student-list li {
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+/* Formulär */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* Riktiga knappar (Skicka/Spara) */
+button {
+    background-color: var(--primary);
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -1px rgba(79, 70, 229, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Tabell (Historik) */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Status-badge för närvaro */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-badge.närvarande {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+.status-badge.frånvarande {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+/* Layout för raden med elevnamn + knappar */
+.student-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Ändra-knappen */
+.btn-edit {
+    background: #e2e8f0;
+    color: #334155 !important;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 !important;
+}
+.btn-edit:hover {
+    background: #cbd5e1;
+    text-decoration: none !important;
+}
+
+/* Ta bort-knappen */
+.btn-delete {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    margin: 0;
+    width: auto;
+}
+.btn-delete:hover {
+    background: #fca5a5;
+    transform: none;
+    box-shadow: none;
+}
+
+.status-badge.närvarande {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+.status-badge.frånvarande {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+/* LÄGG TILL DENNA RAD FÖR FÖRSENAD (Snygg gul/orange färg) */
+.status-badge.försenad {
+    background-color: #fef3c7;
+    color: #92400e;
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Elevlista</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <a href="/" class="back-link">Tillbaka</a>
+        <h1>Elevlista</h1>
+        <ul class="student-list">
+            <% if (students.length > 0) { %>
+                <% students.forEach(student => { %>
+                    <li>
+                        <span><%= student.name %></span>
+                        <div class="actions">
+                            <a href="/edit-student/<%= student.id %>" class="btn-edit">Ändra</a>
+                            
+                            <form action="/delete-student/<%= student.id %>" method="POST" style="margin:0;" onsubmit="return confirm('Är du säker på att du vill ta bort <%= student.name %>? All närvarohistorik för eleven försvinner också.')">
+                                <button type="submit" class="btn-delete">Ta bort</button>
+                            </form>
+                        </div>
+                    </li>
+                <% }) %>
+            <% } else { %>
+                <p>Inga elever inlagda ännu.</p>
+            <% } %>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Närvarohistorik</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container" style="max-width: 650px;"> <a href="/" class="back-link">Tillbaka</a>
+        <h1>Närvarohistorik</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Elev</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (history.length > 0) { %>
+                    <% history.forEach(record => { %>
+                        <tr>
+                            <td><%= record.date %></td>
+                            <td><strong><%= record.students.name %></strong></td>
+                            <td>
+                                <span class="status-badge <%= record.status.toLowerCase() %>">
+                                    <%= record.status %>
+                                </span>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr><td colspan="3" style="text-align: center;">Ingen närvaro registrerad ännu.</td></tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lägg till elev</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <a href="/" class="back-link">Tillbaka</a>
+        <h1>Lägg till ny elev</h1>
+        <form action="/add-student" method="POST">
+            <div class="form-group">
+                <label for="name">Elevens fullständiga namn</label>
+                <input type="text" id="name" name="name" placeholder="T.ex. Johan Doe" required>
+            </div>
+            <button type="submit">Spara elev</button>
+        </form>
+    </div>
+</body>
+</html>

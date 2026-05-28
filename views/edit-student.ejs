@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redigera elev</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <a href="/students" class="back-link">Tillbaka till listan</a>
+        <h1>Redigera elev</h1>
+        <form action="/edit-student/<%= student.id %>" method="POST">
+            <div class="form-group">
+                <label for="name">Elevens namn</label>
+                <input type="text" id="name" name="name" value="<%= student.name %>" required>
+            </div>
+            <button type="submit">Spara ändringar</button>
+        </form>
+    </div>
+</body>
+</html>
